@@ -1,0 +1,32 @@
+modules = ["python-3.11"]
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Run Python Script"
+
+[[workflows.workflow]]
+name = "Run Python Script"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "while true; do python main.py; done"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[nix]
+
+[[ports]]
+localPort = 8080
+externalPort = 80
